@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10182b">
+  <title>Automata Studio — FSM Simulator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Automata Studio">
+        <span class="brand-mark">A<span>+</span></span>
+        <span><b>Automata</b><small>STUDIO</small></span>
+      </a>
+      <div class="side-label">WORKSPACE</div>
+      <button class="nav-item active" type="button"><span class="nav-icon">◈</span> FSM Simulator</button>
+      <div class="side-label examples-label">QUICK START</div>
+      <button class="example-link" id="exampleDFA"><span class="example-dot blue"></span><span><b>DFA — Even a's</b><small>String dengan jumlah a genap</small></span></button>
+      <button class="example-link" id="exampleNFA"><span class="example-dot purple"></span><span><b>NFA — Contains ab</b><small>String yang mengandung ab</small></span></button>
+      <div class="sidebar-bottom">
+        <div class="mini-card"><span class="mini-icon">✦</span><b>Learning mode</b><p>Bangun mesin, jalankan simulasi, dan pahami setiap transisi.</p></div>
+        <span class="sidebar-version">PROJECT TBO · 2026</span>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="breadcrumbs"><span>Workspace</span><i>/</i><b>FSM Simulator</b></div>
+        <div class="top-actions"><span class="status-pill"><i></i> Local workspace</span><span class="avatar">FS</span></div>
+      </header>
+
+      <section class="page-intro">
+        <div><div class="overline">THEORY OF COMPUTATION <span>•</span> INTERACTIVE LAB</div>
+          <h1>Finite State Machine <em>Simulator</em></h1>
+          <p>Rancang automata, visualisasikan transisi, dan uji string secara interaktif.</p>
+        </div>
+        <div class="intro-tag"><span>◎</span> DFA <b>+</b> NFA</div>
+      </section>
+
+      <section class="stats-grid">
+        <article class="stat-card"><span class="stat-icon indigo">⌘</span><div><small>TOTAL STATES</small><strong id="statStates">—</strong></div><span class="stat-foot">Q</span></article>
+        <article class="stat-card"><span class="stat-icon cyan">Σ</span><div><small>INPUT SYMBOLS</small><strong id="statAlphabet">—</strong></div><span class="stat-foot">Σ</span></article>
+        <article class="stat-card"><span class="stat-icon green">◎</span><div><small>ACCEPT STATES</small><strong id="statAccept">—</strong></div><span class="stat-foot">F</span></article>
+        <article class="stat-card"><span class="stat-icon orange">⇢</span><div><small>TRANSITIONS</small><strong id="statTransitions">—</strong></div><span class="stat-foot">δ</span></article>
+      </section>
+
+      <section class="workspace-grid">
+        <article class="panel editor-panel">
+          <div class="panel-heading"><div><span class="number">01</span><div><h2>Machine definition</h2><p>Definisikan komponen formal FSM.</p></div></div><span class="live-indicator">EDITOR</span></div>
+          <div class="field-row">
+            <label for="machineType">Machine type</label>
+            <select id="machineType"><option value="DFA">DFA · Deterministic</option><option value="NFA">NFA · Non-deterministic</option></select>
+          </div>
+          <label class="field-label" for="definition">TRANSITION DEFINITION <span>TEXT FORMAT</span></label>
+          <textarea id="definition" spellcheck="false"></textarea>
+          <div class="syntax-box"><span class="syntax-icon">ⓘ</span><div><b>Format penulisan</b><code>states: q0,q1 · q0, a -&gt; q1</code><small>Gunakan koma untuk memisahkan state atau simbol. Untuk NFA, tujuan boleh lebih dari satu.</small></div></div>
+          <div class="editor-footer"><button class="btn btn-ghost" id="clearDefinition">Clear</button><button class="btn btn-primary" id="buildMachine">Build machine <span>↗</span></button></div>
+          <div id="message" class="message info" role="status">Siap. Pilih contoh atau masukkan definisi FSM.</div>
+        </article>
+
+        <article class="panel graph-panel">
+          <div class="panel-heading"><div><span class="number">02</span><div><h2>State diagram</h2><p>Representasi visual state dan transisi.</p></div></div><span class="diagram-count" id="diagramCount">0 nodes</span></div>
+          <div class="graph-toolbar"><div class="legend"><span><i class="legend-dot start"></i>Start</span><span><i class="legend-dot active"></i>Active</span><span><i class="legend-dot accept"></i>Accept</span></div><button class="icon-btn" id="fitGraph" title="Reset diagram view">⤢ <span>Fit view</span></button></div>
+          <div class="graph-stage"><svg id="graph" viewBox="0 0 900 500" role="img" aria-label="Diagram state machine"><text x="450" y="250" text-anchor="middle" class="empty-graph">Build machine untuk menampilkan diagram</text></svg></div>
+          <div class="graph-caption"><span class="caption-dot"></span> <span>State berwarna menandakan posisi simulasi saat ini.</span><span class="graph-hint">DRAG CANVAS TO PAN</span></div>
+        </article>
+
+        <article class="panel simulator-panel">
+          <div class="panel-heading"><div><span class="number">03</span><div><h2>String simulator</h2><p>Jalankan input dan amati perubahan state.</p></div></div><span class="live-indicator">SIMULATION</span></div>
+          <div class="test-input-wrap"><label for="testString">INPUT STRING</label><div class="test-input-line"><input id="testString" type="text" placeholder="Contoh: aabb" autocomplete="off"><button class="btn btn-primary" id="startSimulation">Start / Reset</button></div></div>
+          <div class="control-row"><button class="btn btn-soft" id="backward" disabled>← Back</button><button class="btn btn-soft" id="forward" disabled>Step forward →</button><button class="btn btn-dark" id="runAll" disabled>▶ Run all</button></div>
+          <div class="progress-block"><div class="progress-meta"><b id="stepText">Step 0 / 0</b><span id="currentSymbol">Current symbol: —</span></div><div class="progress-track"><div id="progressBar"></div></div><div class="token-track" id="tokenTrack"><span class="token-placeholder">Input string akan ditampilkan di sini.</span></div></div>
+          <div class="active-box"><div class="subheading">ACTIVE STATES <span id="activeCount">0 ACTIVE</span></div><div id="activeStates" class="active-states"><span class="muted">Belum ada simulasi</span></div></div>
+          <div id="result" class="result-box neutral"><span class="result-symbol">◌</span><div><b>Waiting for input</b><small>Hasil simulasi akan muncul setelah string dijalankan.</small></div></div>
+          <div class="trace-block"><div class="subheading">EXECUTION TRACE <span id="traceCount">0 STEPS</span></div><ol id="traceList"><li class="muted">Riwayat langkah akan muncul di sini.</li></ol></div>
+        </article>
+      </section>
+      <footer><span>Automata Studio</span><span>Built for Theory of Computation · DFA / NFA</span></footer>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
